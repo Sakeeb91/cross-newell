@@ -5,7 +5,7 @@ from typing import Literal, Tuple
 
 
 DiffusionTensor = Tuple[float, float, float]
-PresetName = Literal["rolls", "targets", "grain_boundary", "noise"]
+PresetName = Literal["rolls", "targets", "grain_boundary", "noise", "super_triangle"]
 PresetParameters = dict[str, object]
 
 

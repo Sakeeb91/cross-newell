@@ -36,6 +36,28 @@ def grain_boundary(grid: Grid, wavenumber_left: float = 1.0, wavenumber_right: f
     return phase
 
 
+def super_triangle(
+    grid: Grid,
+    wavenumber: float = 1.0,
+    amplitude_ratio: float = 0.5,
+    harmonic_multiplier: float = 2.0,
+    phase_offset: float = np.pi / 3.0,
+) -> np.ndarray:
+    """Construct a periodic super-triangle lattice from triad wavevectors."""
+
+    angles = np.linspace(0.0, 2.0 * np.pi, 3, endpoint=False)
+    pattern = np.zeros((grid.ny, grid.nx), dtype=float)
+    for angle in angles:
+        kx = wavenumber * np.cos(angle)
+        ky = wavenumber * np.sin(angle)
+        phase = kx * grid.xx + ky * grid.yy
+        pattern += np.cos(phase)
+        pattern += amplitude_ratio * np.cos(harmonic_multiplier * phase + phase_offset)
+
+    pattern /= len(angles)
+    return pattern
+
+
 PRESET_BUILDERS: dict[PresetName, Callable[[Grid, dict], np.ndarray]] = {
     "rolls": lambda g, params: rolls(g, **{k: v for k, v in params.items() if k in {"wavenumber", "orientation"}}),
     "targets": lambda g, params: targets(
@@ -53,6 +75,14 @@ PRESET_BUILDERS: dict[PresetName, Callable[[Grid, dict], np.ndarray]] = {
     "noise": lambda g, params: random_phase(
         g,
         **{k: v for k, v in params.items() if k in {"amplitude", "seed"}},
+    ),
+    "super_triangle": lambda g, params: super_triangle(
+        g,
+        **{
+            k: v
+            for k, v in params.items()
+            if k in {"wavenumber", "amplitude_ratio", "harmonic_multiplier", "phase_offset"}
+        },
     ),
 }
 

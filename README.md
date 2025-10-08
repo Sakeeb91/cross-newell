@@ -25,4 +25,9 @@ This project provides an interactive Python toolkit for experimenting with the C
    python -m scripts.simulate --steps 2000 --preset rolls
    ```
 
+   To reproduce super-triangle lattices similar to Faraday wave experiments, try:
+   ```bash
+   python -m scripts.simulate --preset super_triangle --steps 1500 --target-wavenumber 1.4 --diffusion 1.0 0.15 1.0 --preset-param wavenumber=1.1 --preset-param amplitude_ratio=0.6
+   ```
+
 See `docs/plan.md` for the full project plan and roadmap.

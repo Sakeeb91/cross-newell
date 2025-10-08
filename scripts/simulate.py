@@ -30,7 +30,11 @@ def _parse_preset_params(values: tuple[str, ...]) -> dict[str, object]:
 @click.option("--timestep", default=0.01, show_default=True, help="Time step size")
 @click.option("--steps", default=2000, show_default=True, help="Number of integration steps")
 @click.option("--output-every", default=20, show_default=True, help="Store a state every n steps")
-@click.option("--preset", type=click.Choice(["rolls", "targets", "grain_boundary", "noise"]), default="rolls")
+@click.option(
+    "--preset",
+    type=click.Choice(["rolls", "targets", "grain_boundary", "noise", "super_triangle"]),
+    default="rolls",
+)
 @click.option("--preset-param", "preset_params", multiple=True, help="Preset override e.g. wavenumber=1.2")
 @click.option("--diffusion", nargs=3, type=float, default=(1.0, 0.0, 1.0), show_default=True, help="Diffusion tensor entries (Dxx, Dxy, Dyy)")
 @click.option("--nonlinearity", default=1.0, show_default=True, help="Nonlinearity strength toward target wavenumber")
